@@ -39,28 +39,43 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| echo: false
-# Define the directory and the correct file extension pattern
-ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
 dir_path <- here::here("figures/American Lobster")
 
-# Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("combined_table_allvars.*", ext), 
+  pattern = "combined_table_allvars.*\\.html$", 
   full.names = TRUE
 )
 
 has_figure <- length(found_files) > 0
 
 if (has_figure) {
-  # Get metadata for all matching files
   file_details <- file.info(found_files)
-  
-  # Find the row with the maximum (newest) modification time
-  newest_index <- which.max(file_details$mtime)
-  
-  # Assign the newest file's path to img_path
-  img_path <- found_files[newest_index]
+  html_path <- found_files[which.max(file_details$mtime)]
+  img_path <- sub("\\.html$", ".png", html_path)
+
+  if (!file.exists(img_path) || file.mtime(html_path) > file.mtime(img_path)) {
+    # Use unmanaged headless shell to avoid system Chrome DevTools restrictions
+    chromote::local_chrome_version(binary = "chrome-headless-shell", quiet = TRUE)
+
+    # Convert Windows path with spaces to a valid file:/// URL
+    html_url <- paste0(
+      "file:///",
+      utils::URLencode(normalizePath(html_path, winslash = "/"))
+    )
+
+    webshot2::webshot(
+      url = html_url,
+      file = img_path,
+      vwidth = 992,
+      zoom = 2
+    )
+
+    img <- magick::image_read(img_path) |>
+      magick::image_trim() |>
+      magick::image_border("white", "10x10")
+    magick::image_write(img, img_path)
+  }
 } else {
   img_path <- NULL
 }
@@ -77,6 +92,8 @@ if (has_figure) {
 #| fig-align: "center"
 knitr::include_graphics(img_path)
 ```
+
+{{< pagebreak >}}
 
 ## Changes from Previous Assessment(s)
 
@@ -245,7 +262,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean exposure for American lobster across its range was **Moderate** (2.11 +/- 0.95) (@fig-sum-tab-lobster). Exposure was Very High over Georges Bank and High in Southern New England and along the coast of the Gulf of Maine. Exposure was also High along the continental shelf break (@fig-exp-lobster). These patterns were driven by bottom temperature, oxygen, salinity, and aragonite saturation exposure (@fig-fact-exp-lobster).
+Mean exposure for American lobster across its range was **Moderate** (2.11 +/- 0.95) (@fig-sum-tab-lobster). Mean scores were also moderate within the Gulf of Maine/Georges Bank and Southern New England stocks (2.35 +/- 0.88 and 2.04 +/- 0.97, respectively). Exposure was Very High over Georges Bank and High in Southern New England and along the coast of the Gulf of Maine. Exposure was also High along the continental shelf break (@fig-exp-lobster). These patterns were driven by bottom temperature, oxygen, salinity, and aragonite saturation exposure (@fig-fact-exp-lobster).
 
 In the previous Assessment, American lobster received a High exposure score driven by sea surface temperature and ocean acidification [@hare2016vulnerability].
 
@@ -337,7 +354,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean vulnerability for the American lobster was **Moderate** (6.33 +/- 2.85) across its range (@fig-sum-tab-lobster). Vulnerability was Very High over Georges Bank and High along the coast of the Gulf of Maine, in Southern New England, and along the continental shelf break (@fig-vuln-lobster). 
+Mean vulnerability for the American lobster was **Moderate** (6.33 +/- 2.85) across its range (@fig-sum-tab-lobster). Mean Vulnerability scores were Moderate in the Gulf of Maine/Georges Bank stock (6.13 +/- 2.9) and High in the Southern New England stock (7.05 +/- 2.63). Vulnerability was Very High over Georges Bank and High along the coast of the Gulf of Maine, in Southern New England, and along the continental shelf break (@fig-vuln-lobster). 
 
 In the previous Assessment, American lobster also received a Moderate Vulnerability score [@hare2016vulnerability].
 

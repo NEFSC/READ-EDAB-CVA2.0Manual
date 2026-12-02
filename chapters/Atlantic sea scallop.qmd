@@ -39,28 +39,42 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| echo: false
-# Define the directory and the correct file extension pattern
-ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
 dir_path <- here::here("figures/Atlantic sea scallop")
-
-# Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("combined_table_allvars.*", ext), 
+  pattern = "combined_table_allvars.*\\.html$", 
   full.names = TRUE
 )
 
 has_figure <- length(found_files) > 0
 
 if (has_figure) {
-  # Get metadata for all matching files
   file_details <- file.info(found_files)
-  
-  # Find the row with the maximum (newest) modification time
-  newest_index <- which.max(file_details$mtime)
-  
-  # Assign the newest file's path to img_path
-  img_path <- found_files[newest_index]
+  html_path <- found_files[which.max(file_details$mtime)]
+  img_path <- sub("\\.html$", ".png", html_path)
+
+  if (!file.exists(img_path) || file.mtime(html_path) > file.mtime(img_path)) {
+    # Use unmanaged headless shell to avoid system Chrome DevTools restrictions
+    chromote::local_chrome_version(binary = "chrome-headless-shell", quiet = TRUE)
+
+    # Convert Windows path with spaces to a valid file:/// URL
+    html_url <- paste0(
+      "file:///",
+      utils::URLencode(normalizePath(html_path, winslash = "/"))
+    )
+
+    webshot2::webshot(
+      url = html_url,
+      file = img_path,
+      vwidth = 992,
+      zoom = 2
+    )
+
+    img <- magick::image_read(img_path) |>
+      magick::image_trim() |>
+      magick::image_border("white", "10x10")
+    magick::image_write(img, img_path)
+  }
 } else {
   img_path <- NULL
 }
@@ -78,6 +92,8 @@ if (has_figure) {
 knitr::include_graphics(img_path)
 ```
 
+{{< pagebreak >}}
+
 ## Changes from Previous Assessment(s)
 
 | Metric               |Previous Assessment(s)  | Current Assessment | Change     |
@@ -88,8 +104,6 @@ knitr::include_graphics(img_path)
 | *Directional Effect* | Negative         | Negative             | None |
 
 : Changes to Vulnerability, Exposure, and Sensitivity scores relative to Previous Assessments. If a citation for the previous assessment is not provided, it comes from @hare2016vulnerability. {tbl-colwidths="[15, 20, 20, 20, 15, 10]"} {#tbl-change}
-
-{{< pagebreak >}}
 
 ## Stocks
 
@@ -243,7 +257,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean exposure for Atlantic Sea Scallop across its range was **Moderate** (2.21 +/- 0.92) (@fig-sum-tab-scallop). Exposure was Very High over Georges Bank and High in southern New England and along the coast of the Gulf of Maine (@fig-exp-scallop). These patterns were driven by bottom temperature, salinity, and oxygen exposures (@fig-fact-exp-scallop). 
+Mean exposure for Atlantic Sea Scallop across its range was **Moderate** (2.21 +/- 0.92) (@fig-sum-tab-scallop). Mean scores were Moderate within both the Georges Bank and Mid Atlantic Bight stocks (2.3 +/- 0.9 and 1.99 +/- 0.94, respectively). Exposure was Very High over Georges Bank and High in southern New England and along the coast of the Gulf of Maine (@fig-exp-scallop). These patterns were driven by bottom temperature, salinity, and oxygen exposures (@fig-fact-exp-scallop). 
 
 In the previous Assessment, Atlantic sea scallop received a High exposure score, driven by sea surface temperature and ocean acidification exposure [@hare2016vulnerability].
 
@@ -335,7 +349,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean Vulnerability for Atlantic Sea Scallop across its range was **Moderate** (6.62 +/- 2.77) (@fig-sum-tab-scallop). Vulnerability was Very High over Georges Bank and High throughout the coast of the Gulf of Maine and Southern New England (@fig-vuln-scallop). 
+Mean Vulnerability for Atlantic Sea Scallop across its range was **Moderate** (6.62 +/- 2.77) (@fig-sum-tab-scallop). Scores were also Moderate within the Georges Bank and Mid Atlantic Bight stocks (5.96 +/- 2.83 and 6.91 +/- 2.69, respectively). Vulnerability was Very High over Georges Bank and High throughout the coast of the Gulf of Maine and Southern New England (@fig-vuln-scallop). 
 
 In the previous Assessment, Atlantic Sea Scallop received a High Vulnerability score [@hare2016vulnerability].
 
