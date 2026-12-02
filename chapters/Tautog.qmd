@@ -67,7 +67,7 @@ if (has_figure) {
     webshot2::webshot(
       url = html_url,
       file = img_path,
-      vwidth = 992,
+      vwidth = 2500,
       zoom = 2
     )
 
