@@ -262,7 +262,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean exposure for American lobster across its range was **Moderate** (2.11 +/- 0.95) (@fig-sum-tab-lobster). Exposure was Very High over Georges Bank and High in Southern New England and along the coast of the Gulf of Maine. Exposure was also High along the continental shelf break (@fig-exp-lobster). These patterns were driven by bottom temperature, oxygen, salinity, and aragonite saturation exposure (@fig-fact-exp-lobster).
+Mean exposure for American lobster across its range was **Moderate** (2.11 +/- 0.95) (@fig-sum-tab-lobster). Mean scores were also moderate within the Gulf of Maine/Georges Bank and Southern New England stocks (2.35 +/- 0.88 and 2.04 +/- 0.97, respectively). Exposure was Very High over Georges Bank and High in Southern New England and along the coast of the Gulf of Maine. Exposure was also High along the continental shelf break (@fig-exp-lobster). These patterns were driven by bottom temperature, oxygen, salinity, and aragonite saturation exposure (@fig-fact-exp-lobster).
 
 In the previous Assessment, American lobster received a High exposure score driven by sea surface temperature and ocean acidification [@hare2016vulnerability].
 
@@ -354,7 +354,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean vulnerability for the American lobster was **Moderate** (6.33 +/- 2.85) across its range (@fig-sum-tab-lobster). Vulnerability was Very High over Georges Bank and High along the coast of the Gulf of Maine, in Southern New England, and along the continental shelf break (@fig-vuln-lobster). 
+Mean vulnerability for the American lobster was **Moderate** (6.33 +/- 2.85) across its range (@fig-sum-tab-lobster). Mean Vulnerability scores were Moderate in the Gulf of Maine/Georges Bank stock (6.13 +/- 2.9) and High in the Southern New England stock (7.05 +/- 2.63). Vulnerability was Very High over Georges Bank and High along the coast of the Gulf of Maine, in Southern New England, and along the continental shelf break (@fig-vuln-lobster). 
 
 In the previous Assessment, American lobster also received a Moderate Vulnerability score [@hare2016vulnerability].
 

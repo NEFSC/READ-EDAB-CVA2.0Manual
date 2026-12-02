@@ -41,7 +41,6 @@ knitr::opts_chunk$set(
 #| echo: false
 dir_path <- here::here("figures/Tautog")
 
-# Search for any matching .html table file
 found_files <- list.files(
   path = dir_path, 
   pattern = "combined_table_allvars.*\\.html$", 
@@ -51,23 +50,27 @@ found_files <- list.files(
 has_figure <- length(found_files) > 0
 
 if (has_figure) {
-  # Find the newest .html file
   file_details <- file.info(found_files)
   html_path <- found_files[which.max(file_details$mtime)]
-  
-  # Set the matching .png path
   img_path <- sub("\\.html$", ".png", html_path)
-  
-  # Only render/re-render the PNG if it doesn't exist or the HTML is newer
+
   if (!file.exists(img_path) || file.mtime(html_path) > file.mtime(img_path)) {
+    # Use unmanaged headless shell to avoid system Chrome DevTools restrictions
+    chromote::local_chrome_version(binary = "chrome-headless-shell", quiet = TRUE)
+
+    # Convert Windows path with spaces to a valid file:/// URL
+    html_url <- paste0(
+      "file:///",
+      utils::URLencode(normalizePath(html_path, winslash = "/"))
+    )
+
     webshot2::webshot(
-      url = html_path,
+      url = html_url,
       file = img_path,
       vwidth = 992,
       zoom = 2
     )
-    
-    # Optional: trim extra white margins around the stacked table
+
     img <- magick::image_read(img_path) |>
       magick::image_trim() |>
       magick::image_border("white", "10x10")
@@ -204,7 +207,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-All four stocks of Tautog (**DelMarVa, Long Island Sound, NJ/NY, and MA/RI**) received **Moderate** sensitivity scores. Certainty for all stocks was 94%. These scores were driven by Population Growth Rate (3.5) and Juvenile Habitat Requirements (2.8) for all stocks (@fig-sum-tab-tautog).
+All four stocks of Tautog (**DE/MD/VA, Long Island Sound, NJ/NY, and MA/RI**) received **Moderate** sensitivity scores. Certainty for all stocks was 94%. These scores were driven by Population Growth Rate (3.5) and Juvenile Habitat Requirements (2.8) for all stocks (@fig-sum-tab-tautog).
 
 Tautog are long-lived, slowly maturing species. They mature at 3-4 years of age and maximum ages range between 25-30 years [@steimle1999tautog]. Juveniles prefer areas with high amounts of cover, including algal habitats, which are considered highly vulnerable [@guyant2022northeast].
 
@@ -255,7 +258,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Tautog mean exposure score was **High** (2.61 +/- 0.69) across its range (@fig-sum-tab-tautog). Exposure was High in Long Island Sound and Southern New England and decreased along the coast of New Jersey (@fig-exp-tautog). This was driven by bottom temperature and oxygen exposure (@fig-fact-exp-tautog). 
+Tautog mean exposure score was **High** (2.61 +/- 0.69) across its range (@fig-sum-tab-tautog). Scores were Moderate in the New York/New Jersey and Delaware, Maryland, and Virginia stocks (2.47 +/- 0.8 and 1.78 +/- 0.6, respectively) and High in the Massachusetts/Rhode Island and Long Island Sound stocks (2.98 +/- 0.13 and 2.95 +/- 0.29, respectively (@fig-sum-tab-tautog). Exposure was High in Long Island Sound and Southern New England and decreased along the coast of New Jersey (@fig-exp-tautog). This was driven by bottom temperature and oxygen exposure (@fig-fact-exp-tautog). 
 
 In the previous Assessment, Tautog received a Very High Exposure score [@hare2016vulnerability]. This was driven by high sea surface temperature, air temperature, and ocean acidification exposure [@hare2016vulnerability].
 
@@ -347,7 +350,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean Vulnerability scores for Tautog were **Moderate** across their range (5.21 +/- 1.37) (@fig-sum-tab-tautog). There was little variation across the species’ range (@fig-vuln-tautog).
+Mean Vulnerability scores for Tautog were **Moderate** across their range (5.21 +/- 1.37) and within all stock units (5.97 +/- 0.25, 4.94 +/- 1.6, 5.9 +/- 0.58, and 3.57 +/- 1.2) (@fig-sum-tab-tautog). There was little variation across the species’ range (@fig-vuln-tautog).
 
 In the previous Assessment, Tautog received a Very High Vulnerability score [@hare2016vulnerability].
 

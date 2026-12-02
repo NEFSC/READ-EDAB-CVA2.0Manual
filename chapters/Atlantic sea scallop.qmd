@@ -257,7 +257,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean exposure for Atlantic Sea Scallop across its range was **Moderate** (2.21 +/- 0.92) (@fig-sum-tab-scallop). Exposure was Very High over Georges Bank and High in southern New England and along the coast of the Gulf of Maine (@fig-exp-scallop). These patterns were driven by bottom temperature, salinity, and oxygen exposures (@fig-fact-exp-scallop). 
+Mean exposure for Atlantic Sea Scallop across its range was **Moderate** (2.21 +/- 0.92) (@fig-sum-tab-scallop). Mean scores were Moderate within both the Georges Bank and Mid Atlantic Bight stocks (2.3 +/- 0.9 and 1.99 +/- 0.94, respectively). Exposure was Very High over Georges Bank and High in southern New England and along the coast of the Gulf of Maine (@fig-exp-scallop). These patterns were driven by bottom temperature, salinity, and oxygen exposures (@fig-fact-exp-scallop). 
 
 In the previous Assessment, Atlantic sea scallop received a High exposure score, driven by sea surface temperature and ocean acidification exposure [@hare2016vulnerability].
 
@@ -349,7 +349,7 @@ has_figure <- file.exists(img_path)
 knitr::include_graphics(img_path)
 ```
 
-Mean Vulnerability for Atlantic Sea Scallop across its range was **Moderate** (6.62 +/- 2.77) (@fig-sum-tab-scallop). Vulnerability was Very High over Georges Bank and High throughout the coast of the Gulf of Maine and Southern New England (@fig-vuln-scallop). 
+Mean Vulnerability for Atlantic Sea Scallop across its range was **Moderate** (6.62 +/- 2.77) (@fig-sum-tab-scallop). Scores were also Moderate within the Georges Bank and Mid Atlantic Bight stocks (5.96 +/- 2.83 and 6.91 +/- 2.69, respectively). Vulnerability was Very High over Georges Bank and High throughout the coast of the Gulf of Maine and Southern New England (@fig-vuln-scallop). 
 
 In the previous Assessment, Atlantic Sea Scallop received a High Vulnerability score [@hare2016vulnerability].
 
