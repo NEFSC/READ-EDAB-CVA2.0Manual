@@ -1,4 +1,4 @@
-here::i_am("utils/get_narrative_figures.R")
+here::i_am("READ-EDAB-CVA2.0Manual/utils/get_narrative_figures.R")
 
 species_names <- c(
   "American Lobster",
@@ -32,7 +32,7 @@ species_names <- c(
   "Scup",
   "Shortfin squid",
   "Smooth dogfish",
-  "Softshell clam",
+ # "Softshell clam",
   "Spanish mackerel",
   "Spiny dogfish",
   "Striped bass",
@@ -45,7 +45,7 @@ species_names <- c(
   "Yellowtail flounder"
 )
 
-source(here::here("READ-EDAB-CVA2.0Manual", 'utils', 'gather_figures.R'))
+source(here::here('utils', 'gather_figures.R'))
 
 for(x in species_names){
 

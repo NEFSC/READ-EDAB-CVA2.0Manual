@@ -5,7 +5,7 @@ gather_figures <- function(source_mapping,
   if (dir.exists(target_dir)) {
     cat(sprintf("Cleaning out old figures in %s...\n", target_dir))
     old_files <- list.files(target_dir, 
-                            pattern = "\\.(png|jpg|jpeg|svg|pdf|gif)$", 
+                            pattern = "\\.(png|jpg|jpeg|svg|pdf|gif|html)$", 
                             ignore.case = TRUE, 
                             full.names = TRUE)
     if (length(old_files) > 0) file.remove(old_files)
@@ -38,7 +38,7 @@ gather_figures <- function(source_mapping,
     if (length(all_files) == 0) next
     
     # Step 2: Filter by file extension
-    ext_matches <- grepl("\\.(png|jpg|jpeg|svg|pdf|gif)$", basename(all_files), ignore.case = TRUE)
+    ext_matches <- grepl("\\.(png|jpg|jpeg|svg|pdf|gif|html)$", basename(all_files), ignore.case = TRUE)
     files_to_copy <- all_files[ext_matches]
     cat(sprintf("  -> %d files passed the extension filter.\n", length(files_to_copy)))
     
