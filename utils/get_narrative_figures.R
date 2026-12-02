@@ -45,7 +45,7 @@ species_names <- c(
   "Yellowtail flounder"
 )
 
-source(here::here('utils', 'gather_figures.R'))
+source(here::here("READ-EDAB-CVA2.0Manual/utils/gather_figures.R"))
 
 for(x in species_names){
 
