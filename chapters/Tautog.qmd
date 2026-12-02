@@ -39,28 +39,40 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| echo: false
-# Define the directory and the correct file extension pattern
-ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
 dir_path <- here::here("figures/Tautog")
 
-# Search for any file containing the string AND the correct extension
+# Search for any matching .html table file
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("combined_table_allvars.*", ext), 
+  pattern = "combined_table_allvars.*\\.html$", 
   full.names = TRUE
 )
 
 has_figure <- length(found_files) > 0
 
 if (has_figure) {
-  # Get metadata for all matching files
+  # Find the newest .html file
   file_details <- file.info(found_files)
+  html_path <- found_files[which.max(file_details$mtime)]
   
-  # Find the row with the maximum (newest) modification time
-  newest_index <- which.max(file_details$mtime)
+  # Set the matching .png path
+  img_path <- sub("\\.html$", ".png", html_path)
   
-  # Assign the newest file's path to img_path
-  img_path <- found_files[newest_index]
+  # Only render/re-render the PNG if it doesn't exist or the HTML is newer
+  if (!file.exists(img_path) || file.mtime(html_path) > file.mtime(img_path)) {
+    webshot2::webshot(
+      url = html_path,
+      file = img_path,
+      vwidth = 992,
+      zoom = 2
+    )
+    
+    # Optional: trim extra white margins around the stacked table
+    img <- magick::image_read(img_path) |>
+      magick::image_trim() |>
+      magick::image_border("white", "10x10")
+    magick::image_write(img, img_path)
+  }
 } else {
   img_path <- NULL
 }
