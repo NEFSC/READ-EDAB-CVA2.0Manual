@@ -99,7 +99,7 @@ knitr::include_graphics(img_path)
 
 | Metric               |Previous Assessment(s)  | Current Assessment | Change     |
 |-------------------|-----------------|--------------------|-----------------|
-| *Sensitivity*        | Moderate         | High - Very High             | Increase |
+| *Sensitivity*        | Moderate         | High             | Increase |
 | *Exposure*           | High         | Moderate             | Decrease |
 | *Vulnerability*      | Moderate         | Moderate             | None |
 | *Directional Effect* | Neutral         | Negative             | Decrease |
