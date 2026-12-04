@@ -26,7 +26,9 @@ knitr::opts_chunk$set(
 
 ## Mean Model Predictions
 
-The maps illustrate the average probability of occurrence from 1993 - 2023. Darker colors indicate where the model predicted the species are most likely to occur on average throughout the timeseries.  
+The maps illustrate the average probability of occurrence from 1993 - 2023. Darker colors indicate where the model predicted the species are most likely to occur on average throughout the timeseries.
+
+### Monthly Distributions
 
 ```{r}
 #| echo: false
@@ -37,7 +39,7 @@ dir_path <- here::here("figures/Winter flounder")
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("stock_map.*", ext), 
+  pattern = paste0("mean_SDM_monthly.*", ext), 
   full.names = TRUE
 )
 
@@ -61,8 +63,8 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Winter flounder Stocks along the Northeast Shelf"
-#| label: fig-stocks-winterfl
+#| fig-cap: "Mean Monthly Distributions of Winter flounder along the Northeast Shelf"
+#| label: fig-monthly-winterfl
 #| out-width: "85%"
 #| fig-align: "center"
 #| fig-pos: "H"
@@ -87,7 +89,7 @@ dir_path <- here::here("figures/Winter flounder")
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("stock_map.*", ext), 
+  pattern = paste0("hist_residuals.*", ext), 
   full.names = TRUE
 )
 
@@ -111,8 +113,8 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Winter flounder Stocks along the Northeast Shelf"
-#| label: fig-stocks-winterfl
+#| fig-cap: "Distribution of model residuals for the Winter flounder model"
+#| label: fig-resid-dist-winterfl
 #| out-width: "85%"
 #| fig-align: "center"
 #| fig-pos: "H"
@@ -133,7 +135,7 @@ dir_path <- here::here("figures/Winter flounder")
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("stock_map.*", ext), 
+  pattern = paste0("mean_residuals.*", ext), 
   full.names = TRUE
 )
 
@@ -157,8 +159,8 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Winter flounder Stocks along the Northeast Shelf"
-#| label: fig-stocks-winterfl
+#| fig-cap: "Monthly mean residuals for the Winter flounder model"
+#| label: fig-resid-map-winterfl
 #| out-width: "85%"
 #| fig-align: "center"
 #| fig-pos: "H"
@@ -185,7 +187,7 @@ dir_path <- here::here("figures/Winter flounder")
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("stock_map.*", ext), 
+  pattern = paste0("variable_importance_radars.*", ext), 
   full.names = TRUE
 )
 
@@ -209,8 +211,8 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Winter flounder Stocks along the Northeast Shelf"
-#| label: fig-stocks-winterfl
+#| fig-cap: "Relative variable importance for the Winter flounder model. See MOM6 Data section for dynamic variable abbreviation definitions. Static variables include year, month, bathymetry (bathy), rugosity, and distance to coast (dist2coast)."
+#| label: fig-varimp-winterfl
 #| out-width: "85%"
 #| fig-align: "center"
 #| fig-pos: "H"
