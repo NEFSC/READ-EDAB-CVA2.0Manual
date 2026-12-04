@@ -232,7 +232,7 @@
     "href": "chapters/sdm/Atlantic cod.html#mean-model-predictions",
     "title": "Atlantic cod (Gadus morhua)",
     "section": "",
-    "text": "Monthly Distributions",
+    "text": "Monthly Distributions\n\n\n\n\n\n\n\n\nFigure 8.1: Mean Monthly Distributions of Atlantic cod along the Northeast Shelf",
     "crumbs": [
       "RPackage Overview",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Atlantic cod (*`Gadus morhua`*)</span>"
@@ -243,7 +243,7 @@
     "href": "chapters/sdm/Atlantic cod.html#model-residuals-from-1993-2023",
     "title": "Atlantic cod (Gadus morhua)",
     "section": "Model Residuals from 1993-2023",
-    "text": "Model Residuals from 1993-2023\nAll residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability.\n\nResidual Distribution\nThe following histogram illustrates the distribution of all residuals across the timeseries. The vertical dashed line represents the mean of all residuals.\n\n\nMonthly Mean Residuals from 1993-2023\nThe maps below illustrate the monthly mean residuals from 1993-2023, indicating when and where the model over or underpredicted on average.",
+    "text": "Model Residuals from 1993-2023\nAll residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability.\n\nResidual Distribution\nThe following histogram illustrates the distribution of all residuals across the timeseries. The vertical dashed line represents the mean of all residuals.\n\n\n\n\n\n\n\n\nFigure 8.2: Distribution of model residuals for the Atlantic cod model\n\n\n\n\n\n\n\nMonthly Mean Residuals from 1993-2023\nThe maps below illustrate the monthly mean residuals from 1993-2023, indicating when and where the model over or underpredicted on average.\n\n\n\n\n\n\n\n\nFigure 8.3: Monthly mean residuals for the Atlantic cod model",
     "crumbs": [
       "RPackage Overview",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Atlantic cod (*`Gadus morhua`*)</span>"
@@ -2212,7 +2212,7 @@
     "href": "chapters/sdm/Windowpane flounder.html#mean-model-predictions",
     "title": "Windowpane flounder (Scophthalmus aquosus)",
     "section": "",
-    "text": "Monthly Distributions",
+    "text": "Monthly Distributions\n\n\n\n\n\n\n\n\nFigure 44.1: Mean Monthly Distributions of Windowpane flounder along the Northeast Shelf",
     "crumbs": [
       "RPackage Overview",
       "<span class='chapter-number'>44</span>  <span class='chapter-title'>Windowpane flounder (*`Scophthalmus aquosus`*)</span>"
