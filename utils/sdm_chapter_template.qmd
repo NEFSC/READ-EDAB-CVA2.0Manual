@@ -22,18 +22,53 @@ knitr::opts_chunk$set(
 )
 ```
 
-# ***Species Distribution Model Summary:** {{ species }}*
+# {{ species }} (*`{{scientific_name}}`*)
 
 ## Mean Model Predictions
 
 The maps illustrate the average probability of occurrence from 1993 - 2023. Darker colors indicate where the model predicted the species are most likely to occur on average throughout the timeseries.  
 
-```{r, echo=FALSE, out.width="80%", fig.align='center'}
-if(file.exists({{monthly_map}})) {
-  knitr::include_graphics({{monthly_map}})
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/{{ species }}")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
 } else {
-  cat("Plot not found")
+  img_path <- NULL
 }
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "{{ species }} Stocks along the Northeast Shelf"
+#| label: fig-stocks-{{ abb }}
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
 ```
 
 ## Model Residuals from 1993-2023
@@ -43,23 +78,93 @@ All residuals are calculated as the difference between the observed values (0 fo
 ### Residual Distribution
 The following histogram illustrates the distribution of all residuals across the timeseries. The vertical dashed line represents the mean of all residuals. 
 
-```{r, echo=FALSE, fig.align='center'}
-if(file.exists({{resids_dist}})) {
-  knitr::include_graphics({{resids_dist}})
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/{{ species }}")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
 } else {
-  cat("Plot not found")
+  img_path <- NULL
 }
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "{{ species }} Stocks along the Northeast Shelf"
+#| label: fig-stocks-{{ abb }}
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
 ```
 
 ### Monthly Mean Residuals from 1993-2023
 The maps below illustrate the monthly mean residuals from 1993-2023, indicating when and where the model over or underpredicted on average. 
 
-```{r, echo=FALSE,  out.width="85%", fig.align='center'}
-if(file.exists({{monthly_resids}})) {
-  knitr::include_graphics({{monthly_resids}})
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/{{ species }}")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
 } else {
-  cat("Plot not found")
+  img_path <- NULL
 }
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "{{ species }} Stocks along the Northeast Shelf"
+#| label: fig-stocks-{{ abb }}
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
 ```
 
 ## Variable Importance
@@ -71,12 +176,47 @@ based on their performance.
 
 The spider plots below illustrate which environmental variables were important in the model predictions. The closer the polygon is to the edge of the circle, the stronger the influence of the variable. 
 
-```{r, echo=FALSE,  out.width="80%", fig.align='center'}
-if(file.exists({{var_imp}})) {
-  knitr::include_graphics({{var_imp}})
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/{{ species }}")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
 } else {
-  cat("Plot not found.")
+  img_path <- NULL
 }
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "{{ species }} Stocks along the Northeast Shelf"
+#| label: fig-stocks-{{ abb }}
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
 ```
 
 ## Model Inputs
@@ -91,14 +231,10 @@ Presence/absence data was collected from the following datasets:
 #| echo: false
 #| output: asis
 
-# Your input character vector
-items <- params$sTab
+items <- {{ sTab }}
 
-# Render LaTeX itemize block safely
 if (length(items) > 0) {
-  cat("\\begin{itemize}\n")
-  cat(paste0("  \\item ", items, "\n"))
-  cat("\\end{itemize}\n")
+  cat(paste0("- ", items, "\n"), sep = "")
 }
 ```
 
@@ -121,29 +257,21 @@ used in the species distribution models:
 library(knitr)
 library(kableExtra)
 
-# 1. Force the parameter back into a data frame structure
-# This 'un-flattens' the YAML list back into rows and columns
-df_f <- as.data.frame(params$fTab)
+df_f <- {{ fTab }}
 
-# 2. If it's still one wide row, we manually wrap it into 2 columns
-if(ncol(df_f) > 2) {
-  df_f <- data.frame(
-    Long_Name = unlist(df_f[1, grepl("Long", names(df_f))]),
-    Short_Name = unlist(df_f[1, grepl("Short", names(df_f))])
-  )
-}
-
-# 3. Print with fixed widths to stop the overlapping
 knitr::kable(
   df_f, 
-  format = "latex", 
   booktabs = TRUE, 
   col.names = c("Long Name", "Short Name"),
-  row.names = FALSE  # <--- This removes the "1, 2, 3" column
+  row.names = FALSE
 ) %>%
   column_spec(1, width = "5cm") %>%
   column_spec(2, width = "2cm") %>%
-  kable_styling(latex_options = "hold_position", font_size = 8)
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    latex_options = "hold_position",
+    font_size = 11
+  )
 ```
 
 ```{r}
@@ -153,33 +281,25 @@ knitr::kable(
 library(knitr)
 library(kableExtra)
 
-# 1. Force the parameter back into a data frame structure
-# This 'un-flattens' the YAML list back into rows and columns
-df_f <- as.data.frame(params$hTab)
+df_f <- {{ hTab }}
 
-# 2. If it's still one wide row, we manually wrap it into 2 columns
-if(ncol(df_f) > 2) {
-  df_f <- data.frame(
-    Long_Name = unlist(df_f[1, grepl("Long", names(df_f))]),
-    Short_Name = unlist(df_f[1, grepl("Short", names(df_f))])
-  )
-}
-
-# 3. Print with fixed widths to stop the overlapping
 knitr::kable(
   df_f, 
-  format = "latex", 
   booktabs = TRUE, 
   col.names = c("Long Name", "Short Name"),
-  row.names = FALSE  # <--- This removes the "1, 2, 3" column
+  row.names = FALSE
 ) %>%
   column_spec(1, width = "5cm") %>%
   column_spec(2, width = "2cm") %>%
-  kable_styling(latex_options = "hold_position", font_size = 8)
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    latex_options = "hold_position",
+    font_size = 11
+  )
 ```
 :::
 
-{{< pagebreak >}}
+\newpage
 
 ### Component Model Weights
 
@@ -194,18 +314,19 @@ using a Gini Index. Model weights were calculated as the fraction of the total s
 library(knitr)
 library(kableExtra)
 
-# 1. Force the parameter back into a data frame structure
-# This 'un-flattens' the YAML list back into rows and columns
-df_m <- as.data.frame(params$mTab)
+weights_vec <- {{ mTab }}
+df_m <- as.data.frame(as.list(weights_vec))
 
 knitr::kable(
   df_m, 
-  format = "latex", 
   booktabs = TRUE, 
-  col.names = c("BRT", "GAM", "MAXENT", "RF", "SDMTMB"),
-  row.names = FALSE  # <--- This removes the "1, 2, 3" column
+  col.names = c("BRT", "GAM", "MAXENT", "SDMTMB"),
+  row.names = FALSE
 ) |> 
-kable_styling(position = "center", 
-    latex_options = "hold_position")
+  kable_styling(
+    bootstrap_options = c("striped", "hover"),
+    position = "center",
+    latex_options = "hold_position"
+  )
 
 ```

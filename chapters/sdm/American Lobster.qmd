@@ -1,0 +1,332 @@
+---
+format:
+  pdf:
+    engine: knitr
+    geometry:
+      - top=20mm
+      - bottom=20mm
+      - left=20mm
+      - right=20mm
+    include-in-header: 
+      text: |
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+        \pagenumbering{gobble}
+---
+
+```{r setup}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+```
+
+# American Lobster (*`Homarus americanus`*)
+
+## Mean Model Predictions
+
+The maps illustrate the average probability of occurrence from 1993 - 2023. Darker colors indicate where the model predicted the species are most likely to occur on average throughout the timeseries.  
+
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/American Lobster")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
+} else {
+  img_path <- NULL
+}
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "American Lobster Stocks along the Northeast Shelf"
+#| label: fig-stocks-lobster
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
+```
+
+## Model Residuals from 1993-2023
+
+All residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability. 
+
+### Residual Distribution
+The following histogram illustrates the distribution of all residuals across the timeseries. The vertical dashed line represents the mean of all residuals. 
+
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/American Lobster")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
+} else {
+  img_path <- NULL
+}
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "American Lobster Stocks along the Northeast Shelf"
+#| label: fig-stocks-lobster
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
+```
+
+### Monthly Mean Residuals from 1993-2023
+The maps below illustrate the monthly mean residuals from 1993-2023, indicating when and where the model over or underpredicted on average. 
+
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/American Lobster")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
+} else {
+  img_path <- NULL
+}
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "American Lobster Stocks along the Northeast Shelf"
+#| label: fig-stocks-lobster
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
+```
+
+## Variable Importance
+
+Variable importance is extracted from each model and normalized to their
+respective sums. Variable importance for the ensemble is the weighted
+average of the normalized variable importance for each component model
+based on their performance. 
+
+The spider plots below illustrate which environmental variables were important in the model predictions. The closer the polygon is to the edge of the circle, the stronger the influence of the variable. 
+
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/American Lobster")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("stock_map.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
+} else {
+  img_path <- NULL
+}
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "American Lobster Stocks along the Northeast Shelf"
+#| label: fig-stocks-lobster
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
+```
+
+## Model Inputs
+
+Below is a summary of the training data used, including the number of presences/absences, data sources utilized, and the environmental variables considered based on species niche. The weights of the component models in the final ensemble are also included for your reference. 
+
+### Fisheries Data
+
+Presence/absence data was collected from the following datasets:
+
+```{r}
+#| echo: false
+#| output: asis
+
+items <- c("NEFSC Bottom Trawl", "NEFSC Observer Program", "Maine-New Hampshire Inshore Trawl Survey", "Massachusetts Division of Marine Fisheries Bottom Trawl Survey", "Long Island Sound Trawl Survey", "New York Nearshore Trawl Survey", "New Jersey Ocean Stock Assessment Survey", "Delaware State Trawl Surveys", "Northeast Area Monitoring and Assessment Program (NEAMAP) and Chesapeake Bay Multispecies Monitoring and Assessment Program (ChesMMAP)", "NEFSC Northern Shrimp Survey", "NEFSC Atlantic Surfclam and Ocean Quahog Survey" )
+
+if (length(items) > 0) {
+  cat(paste0("- ", items, "\n"), sep = "")
+}
+```
+
+A total of **47475** presences and **51997**
+absences were used to build the model.
+
+### MOM6 Data
+
+**American Lobster**  was classified as a **Benthivore**
+and a **Benthic** species. The following dynamic environmental
+variables (not including space, time, and static environmental variables
+such as bathymetry, rugosity, and distance to the coast) were therefore
+used in the species distribution models:
+
+::: {layout-ncol="2"}
+```{r}
+#| echo: false
+#| results: asis
+#| tbl-cap: "Feeding Guild Covariates"
+library(knitr)
+library(kableExtra)
+
+df_f <- structure(list(Long.Name = c("Water column net primary production vertical integral", "Downward Flux of Particulate Organic Carbon"), Short.Name = c("intNPP", "POC")), row.names = 16:17, class = "data.frame")
+
+knitr::kable(
+  df_f, 
+  booktabs = TRUE, 
+  col.names = c("Long Name", "Short Name"),
+  row.names = FALSE
+) %>%
+  column_spec(1, width = "5cm") %>%
+  column_spec(2, width = "2cm") %>%
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    latex_options = "hold_position",
+    font_size = 11
+  )
+```
+
+```{r}
+#| echo: false
+#| results: asis
+#| tbl-cap: "Habitat Guild Covariates"
+library(knitr)
+library(kableExtra)
+
+df_f <- structure(list(Long.Name = c("Bottom Temperature", "Bottom Oxygen", "Sea Water Salinity at Sea Floor", "Bottom Aragonite Solubility"), Short.Name = c("bottomT", "bottomO2", "bottomS", "bottomArg")), row.names = c(NA, 4L), class = "data.frame")
+
+knitr::kable(
+  df_f, 
+  booktabs = TRUE, 
+  col.names = c("Long Name", "Short Name"),
+  row.names = FALSE
+) %>%
+  column_spec(1, width = "5cm") %>%
+  column_spec(2, width = "2cm") %>%
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    latex_options = "hold_position",
+    font_size = 11
+  )
+```
+:::
+
+\newpage
+
+### Component Model Weights
+
+Weights of the component models were calculated based on their
+respective AUCs (Area under the Curve). AUCs were calculated using
+observed and predicted values from 2020-2023, and then scaled to 0-1
+using a Gini Index. Model weights were calculated as the fraction of the total sum of rescaled-AUCs. 
+
+```{r}
+#| echo: false
+#| results: asis
+library(knitr)
+library(kableExtra)
+
+weights_vec <- structure(list(BRT = 0.255, GAM = 0.246, MAXENT = 0.248, SDMTMB = 0.251), row.names = 37L, class = "data.frame")
+df_m <- as.data.frame(as.list(weights_vec))
+
+knitr::kable(
+  df_m, 
+  booktabs = TRUE, 
+  col.names = c("BRT", "GAM", "MAXENT", "SDMTMB"),
+  row.names = FALSE
+) |> 
+  kable_styling(
+    bootstrap_options = c("striped", "hover"),
+    position = "center",
+    latex_options = "hold_position"
+  )
+
+```

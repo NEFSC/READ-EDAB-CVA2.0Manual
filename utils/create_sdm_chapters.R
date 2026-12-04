@@ -93,25 +93,25 @@ sourceDF <- data.frame(
 )
 
 species_names <- c(
-  "American lobster",
+  "American Lobster",
   "Atlantic cod",
   "Atlantic croaker",
   "Atlantic halibut",
   "Atlantic herring",
   "Atlantic mackerel",
-  "Atlantic menhaden",
+  "Atlantic Menhaden",
   "Atlantic sea scallop",
   "Atlantic surfclam",
   "Atlantic wolffish",
   "Black sea bass",
-  "Blue crab",
+  "Blue Crab",
   "Bluefin tuna",
   "Bluefish",
   "Blueline tilefish",
   "Butterfish",
   "Chub mackerel",
   "Cobia",
-  "Eastern oyster",
+  "Eastern Oyster",
   "Golden tilefish",
   "Haddock",
   "Longfin squid",
@@ -124,7 +124,7 @@ species_names <- c(
   "Scup",
   "Shortfin squid",
   "Smooth dogfish",
-  "Softshell clam",
+ # "Softshell clam",
   "Spanish mackerel",
   "Spiny dogfish",
   "Striped bass",
@@ -169,7 +169,7 @@ sci_names <- c(
   'Stenotomus chrysops',
   'Illex illecebrosus',
   'Mustelus canis',
-  'Mya arenaria',
+#  'Mya arenaria',
   'Scomberomorus maculatus',
   'Squalus acanthias',
   'Morone saxatilis',
@@ -182,21 +182,118 @@ sci_names <- c(
   'Limanda ferruginea'
 )
 
-create_child <- function(species_name, scientific_name) {
+abbrvs <- c(
+  "lobster",
+  "cod",
+  "croaker",
+  "halibut",
+  "herring",
+  "mackerel",
+  "menhaden",
+  "scallop",
+  "surfclam",
+  "wolffish",
+  "bsb",
+  "bc",
+  "bft",
+  "blue",
+  "blueline",
+  "butter",
+  "chub",
+  "cobia",
+  "eoyster",
+  "golden",
+  "haddock",
+  "longfin",
+  "Monkfish",
+  "nquahog",
+  "pout",
+  "oquahog",
+  "pollock",
+  "red",
+  "Scup",
+  "shortfin",
+  "smoothdog",
+ # "softshell",
+  "spanmack",
+  "spinydog",
+  "sbass",
+  "summerfl",
+  "tautog",
+  "whitehake",
+  "windowpane",
+  "winterfl",
+  "witchfl",
+  "yellowtail"
+)
+
+create_child <- function(species_name, sci_name, abb,
+                         ns,
+                         feed,
+                         hab,
+                         sources,
+                         feeding_vars,
+                         habitat_vars,
+                         model_aucs) {
   filename <- here::here("chapters", 'sdm', paste0(species_name, ".qmd"))
   file.create(filename)
   
   # knit_expand accepts both variables as parameters
   content <- knitr::knit_expand(
-    file = here::here("utils/child_doc.qmd"),
-    species = species_name,
-    scientific_name = scientific_name
+    file = "sdm_chapter_template.qmd",
+    
+    # Plain text placeholders (used in markdown prose)
+    species    = species_name,
+    scientific_name = sci_name,
+    abb = abb,
+    n_pres     = ns[1],
+    n_abs      = ns[2],
+    feed_guild = feed,
+    hab_guild  = hab,
+    
+    # Vectors for bullet lists and tables
+    sTab       = deparse1(sources),
+    fTab  = deparse1(feeding_vars),
+    hTab  = deparse1(habitat_vars),
+    mTab       = deparse1(model_aucs)
   )
   
   # writeLines automatically creates/overwrites the file
   writeLines(text = content, con = filename)
 }
 
-purrr::walk2(.x = species_names,
-             .y = sci_names, 
-             ~ create_child(species_name = .x, scientific_name = .y))
+for (i in 1:length(species_names)) {
+  # Extract the current row as a list
+  spp <- species_names[i]
+  
+  #match to metrics
+  mrow <- metrics[which(metrics$Common.Name == spp), ]
+  
+  ##get list of variables from guilds
+  fList <- feeding[, which(names(feeding) == mrow$Feeding.Guild)]
+  fTab <- varDF[varDF$Short.Name %in% fList, ]
+  hList <- habitat[, which(names(habitat) == mrow$Habitat.Guild)]
+  hTab <- varDF[varDF$Short.Name %in% hList, ]
+  #fhTab <- c(fTab, hTab)
+  
+  #match to sources
+  srow <- sources[which(sources$Common.Name == spp), ] #isolate T/F in appropriate row
+  srow <- unlist(as.vector(srow[-1]))
+  snames <- colnames(sources)[-1][srow] #isolate column names
+  sTab <- sourceDF[sourceDF$Short.Name %in% snames, 1] #should be full names of sources
+  
+  #pull raw weights instead of weights figure
+  mm <- mrow[, grepl('.WT', colnames(metrics))]
+  mm <- round(mm, digits = 3)
+  mm <- replace(mm, is.na(mm), "Model Did\nNot Converge")
+  names(mm) <- gsub('.WT', '', names(mm))
+  
+  create_child(species_name = spp, sci_name = sci_names[i], abb = abbrvs[i],
+                           ns = c(mrow$N.PRESENCE, mrow$N.ABSENCE),
+                           feed = mrow$Feeding.Guild,
+                           hab = mrow$Habitat.Guild,
+                           sources = sTab,
+                           feeding_vars = fTab,
+                           habitat_vars = hTab,
+                           model_aucs = mm)
+}

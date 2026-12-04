@@ -21,10 +21,48 @@ book:
         - content/vulnerability_directionality.qmd
     - part: content/rpackage-overview.qmd
       chapters:
-        - content/install-setup.qmd
-        - content/ensemble-sdms.qmd
-        - content/exposure-calculation.qmd
-        - content/sensitivity_calculation.qmd
+        - chapters/sdm/American lobster.qmd
+        - chapters/sdm/Atlantic cod.qmd
+        - chapters/sdm/Atlantic croaker.qmd
+        - chapters/sdm/Atlantic halibut.qmd
+        - chapters/sdm/Atlantic herring.qmd
+        - chapters/sdm/Atlantic mackerel.qmd
+        - chapters/sdm/Atlantic menhaden.qmd
+        - chapters/sdm/Atlantic sea scallop.qmd
+        - chapters/sdm/Atlantic surfclam.qmd
+        - chapters/sdm/Atlantic wolffish.qmd
+        - chapters/sdm/Black sea bass.qmd
+        - chapters/sdm/Blue crab.qmd
+        - chapters/sdm/Bluefin tuna.qmd
+        - chapters/sdm/Bluefish.qmd
+        - chapters/sdm/Blueline tilefish.qmd
+        - chapters/sdm/Butterfish.qmd
+        - chapters/sdm/Chub mackerel.qmd
+        - chapters/sdm/Cobia.qmd
+        - chapters/sdm/Eastern oyster.qmd
+        - chapters/sdm/Golden tilefish.qmd
+        - chapters/sdm/Haddock.qmd
+        - chapters/sdm/Longfin squid.qmd
+        - chapters/sdm/Monkfish.qmd
+        - chapters/sdm/Northern Quahog.qmd
+        - chapters/sdm/Ocean pout.qmd
+        - chapters/sdm/Ocean quahog.qmd
+        - chapters/sdm/Pollock.qmd
+        - chapters/sdm/Red drum.qmd
+        - chapters/sdm/Scup.qmd
+        - chapters/sdm/Shortfin squid.qmd
+        - chapters/sdm/Smooth dogfish.qmd
+  #      - chapters/Softshell clam.qmd
+        - chapters/sdm/Spanish mackerel.qmd
+        - chapters/sdm/Spiny dogfish.qmd
+        - chapters/sdm/Striped bass.qmd
+        - chapters/sdm/Summer flounder.qmd
+        - chapters/sdm/Tautog.qmd
+        - chapters/sdm/White hake.qmd
+        - chapters/sdm/Windowpane flounder.qmd
+        - chapters/sdm/Winter flounder.qmd
+        - chapters/sdm/Witch flounder.qmd
+        - chapters/sdm/Yellowtail flounder.qmd
     - part: content/species_narrative_intro.qmd
     #  chapters:
     #    - chapters/American lobster.qmd
