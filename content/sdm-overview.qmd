@@ -1,0 +1,33 @@
+---
+title: Species Distribution Model Reports 
+---
+
+#Report Overview
+
+Species exposure was quantified within species ranges, defined by ensemble species distribution models (SDMs). See  [Species Distribution Modeling](/content/sdm-methods.qmd) for an overview of the methods. More detailed methods will be available in the upcoming publication (link will be provided once published).
+
+As part of the scoring process, experts were asked to review the SDM results and provide a model confidence score. This score, ranging from 0 -3, represents how well the final SDM met expert expectations. The model confidence scores are provided in the species narratives. 
+
+The included SDM reports include all of the information provided to the experts during this scoring process. The provided information is described below. 
+
+## Mean Model Predictions 
+
+Maps of results averaged across months and years are provided to illustrate how the model predicts seasonal and inter-annual shifts in species occurrence. Experts were asked to determine if these maps matched their understanding of known species distributions.
+
+## Model Residuals 
+
+Model residuals are the difference between the observed and predicted values. All residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability.
+
+The distribution of all residuals is provided, as well as a map of average monthly residuals to illustrate potential seasonal and spatial biases in predictions. Experts were asked to look for high residuals across months and look for potential spatial patterns. 
+
+## Variable Importance
+
+Relative variable importance across the component and final ensemble models are provided in a radar plot. The closer the polygons are to the edge of the plot, the greater the importance of the variable. These were provided to illustrate the drivers of the model. Experts were asked to determine if the driving environmental variables made ecological sense for the species. 
+
+## Model Inputs
+
+This section outlines the fisheries independent and dependent datasets used in the model, the environmental covariates used, and sample sizes. Experts were asked to flag any issues such as poor sample sizes or missing fisheries or environmental datasets. 
+
+This section also includes the component model weights used in the final ensemble model. These were provided for reference. Experts were asked to not include these results in their model confidence scores. 
+
+

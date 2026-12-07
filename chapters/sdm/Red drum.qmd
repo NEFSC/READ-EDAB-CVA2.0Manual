@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# Red drum (*`Sciaenops ocellatus`*)
+# Red Drum (*`Sciaenops ocellatus`*)
 
 ## Mean Model Predictions
 
@@ -34,7 +34,7 @@ The maps illustrate the average probability of occurrence from 1993 - 2023. Dark
 #| echo: false
 # Define the directory and the correct file extension pattern
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
@@ -63,7 +63,7 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Mean Monthly Distributions of Red drum along the Northeast Shelf"
+#| fig-cap: "Mean Monthly Distributions of Red Drum along the Northeast Shelf"
 #| label: fig-monthly-red
 #| out-width: "85%"
 #| fig-align: "center"
@@ -78,7 +78,7 @@ knitr::include_graphics(img_path)
 ```{r}
 #| echo: false
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 get_newest_fig <- function(pattern) {
   found <- list.files(
@@ -103,7 +103,7 @@ img_d3 <- get_newest_fig("mean_SDM_annual_2013_2023")
 #| echo: false
 #| eval: !expr "!is.null(img_d1)"
 #| lightbox: true
-#| fig-cap: "Mean Annual Distributions of Red drum (1993–2002) along the Northeast Shelf"
+#| fig-cap: "Mean Annual Distributions of Red Drum (1993–2002) along the Northeast Shelf"
 #| label: fig-annual-1993-2002-red
 #| out-width: "100%"
 #| fig-align: "center"
@@ -119,7 +119,7 @@ knitr::include_graphics(img_d1)
 #| echo: false
 #| eval: !expr "!is.null(img_d2)"
 #| lightbox: true
-#| fig-cap: "Mean Annual Distributions of Red drum (2003–2012) along the Northeast Shelf"
+#| fig-cap: "Mean Annual Distributions of Red Drum (2003–2012) along the Northeast Shelf"
 #| label: fig-annual-2003-2012-red
 #| out-width: "100%"
 #| fig-align: "center"
@@ -135,7 +135,7 @@ knitr::include_graphics(img_d2)
 #| echo: false
 #| eval: !expr "!is.null(img_d3)"
 #| lightbox: true
-#| fig-cap: "Mean Annual Distributions of Red drum (2013–2023) along the Northeast Shelf"
+#| fig-cap: "Mean Annual Distributions of Red Drum (2013–2023) along the Northeast Shelf"
 #| label: fig-annual-2013-2023-red
 #| out-width: "100%"
 #| fig-align: "center"
@@ -146,7 +146,7 @@ knitr::include_graphics(img_d3)
 ```
 :::
 
-## Model Residuals from 1993-2023
+## Model Residuals
 
 All residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability. 
 
@@ -157,7 +157,7 @@ The following histogram illustrates the distribution of all residuals across the
 #| echo: false
 # Define the directory and the correct file extension pattern
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
@@ -186,7 +186,7 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Distribution of model residuals for the Red drum model"
+#| fig-cap: "Distribution of model residuals for the Red Drum model"
 #| label: fig-resid-dist-red
 #| out-width: "85%"
 #| fig-align: "center"
@@ -203,7 +203,7 @@ The maps below illustrate the monthly mean residuals from 1993-2023, indicating 
 #| echo: false
 # Define the directory and the correct file extension pattern
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
@@ -232,7 +232,7 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Monthly mean residuals for the Red drum model"
+#| fig-cap: "Monthly mean residuals for the Red Drum model"
 #| label: fig-resid-map-red
 #| out-width: "85%"
 #| fig-align: "center"
@@ -255,7 +255,7 @@ The spider plots below illustrate which environmental variables were important i
 #| echo: false
 # Define the directory and the correct file extension pattern
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
@@ -284,7 +284,7 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Relative variable importance for the Red drum model. See MOM6 Data section for dynamic variable abbreviation definitions. Static variables include year, month, bathymetry (bathy), rugosity, and distance to coast (dist2coast)."
+#| fig-cap: "Relative variable importance for the Red Drum model. See MOM6 Data section for dynamic variable abbreviation definitions. Static variables include year, month, bathymetry (bathy), rugosity, and distance to coast (dist2coast)."
 #| label: fig-varimp-red
 #| out-width: "85%"
 #| fig-align: "center"
@@ -306,21 +306,21 @@ Presence/absence data was collected from the following datasets:
 #| echo: false
 #| output: asis
 
-items <- character(0)
+items <- c("NEFSC Bottom Trawl", "NEFSC Observer Program", "Maine-New Hampshire Inshore Trawl Survey", "Massachusetts Division of Marine Fisheries Bottom Trawl Survey", "Long Island Sound Trawl Survey", "New York Nearshore Trawl Survey", "New Jersey Ocean Stock Assessment Survey", "Delaware State Trawl Surveys", "Northeast Area Monitoring and Assessment Program (NEAMAP) and Chesapeake Bay Multispecies Monitoring and Assessment Program (ChesMMAP)", "NEFSC Northern Shrimp Survey", "SEFSC Gillnet Observer Program",  "SEFSC Pelagic Observer Program", "NEFSC Atlantic Surfclam and Ocean Quahog Survey")
 
 if (length(items) > 0) {
   cat(paste0("- ", items, "\n"), sep = "")
 }
 ```
 
-A total of **NA** presences and **NA**
+A total of **78** presences and **99801**
 absences were used to build the model.
 
 ```{r}
 #| echo: false
 # Define the directory and the correct file extension pattern
 ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
-dir_path <- here::here("figures/Red drum")
+dir_path <- here::here("figures/Red Drum")
 
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
@@ -349,7 +349,7 @@ if (has_figure) {
 #| echo: false
 #| eval: !expr has_figure
 #| lightbox: true
-#| fig-cap: "Number of grid cells containing observations of Red drum across the study domain and timeperiod. Blank cells indicate no sampling effort."
+#| fig-cap: "Number of observations of Red Drum in each month and year across the study domain used in the model. Blank cells indicate no sampling effort."
 #| label: fig-effort-red
 #| out-width: "85%"
 #| fig-align: "center"
@@ -362,8 +362,8 @@ knitr::include_graphics(img_path)
 
 ### MOM6 Data
 
-**Red drum**  was classified as a ****
-and a **** species. The following dynamic environmental
+**Red Drum**  was classified as a **Benthivore**
+and a **Groundfish** species. The following dynamic environmental
 variables (not including space, time, and static environmental variables
 such as bathymetry, rugosity, and distance to the coast) were therefore
 used in the species distribution models:
@@ -376,7 +376,7 @@ used in the species distribution models:
 library(knitr)
 library(kableExtra)
 
-df_f <- structure(list(Long.Name = character(0), Short.Name = character(0)), row.names = integer(0), class = "data.frame")
+df_f <- structure(list(Long.Name = c("Water column net primary production vertical integral", "Downward Flux of Particulate Organic Carbon"), Short.Name = c("intNPP", "POC")), row.names = 16:17, class = "data.frame")
 
 knitr::kable(
   df_f, 
@@ -400,7 +400,7 @@ knitr::kable(
 library(knitr)
 library(kableExtra)
 
-df_f <- structure(list(Long.Name = character(0), Short.Name = character(0)), row.names = integer(0), class = "data.frame")
+df_f <- structure(list(Long.Name = c("Bottom Temperature", "Bottom Oxygen", "Sea Water Salinity at Sea Floor", "Bottom Aragonite Solubility"), Short.Name = c("bottomT", "bottomO2", "bottomS", "bottomArg")), row.names = c(NA, 4L), class = "data.frame")
 
 knitr::kable(
   df_f, 
@@ -433,7 +433,7 @@ using a Gini Index. Model weights were calculated as the fraction of the total s
 library(knitr)
 library(kableExtra)
 
-weights_vec <- structure(list(BRT = numeric(0), GAM = numeric(0), MAXENT = numeric(0), SDMTMB = numeric(0)), row.names = integer(0), class = "data.frame")
+weights_vec <- structure(list(BRT = 0.237, GAM = 0.265, MAXENT = 0.261, SDMTMB = 0.237), row.names = 23L, class = "data.frame")
 df_m <- as.data.frame(as.list(weights_vec))
 
 knitr::kable(

@@ -19,7 +19,7 @@ book:
         - content/exposure.qmd
         - content/sensitivity.qmd
         - content/vulnerability_directionality.qmd
-    - part: content/rpackage-overview.qmd
+    - part: content/sdm-overview.qmd
       chapters:
         - chapters/sdm/American lobster.qmd
         - chapters/sdm/Atlantic cod.qmd
