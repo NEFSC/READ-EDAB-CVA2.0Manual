@@ -98,6 +98,7 @@ img_d3 <- get_newest_fig("mean_SDM_annual_2013_2023")
 
 :::{.panel-tabset}
 
+## 1993-2002
 ```{r}
 #| echo: false
 #| eval: !expr "!is.null(img_d1)"
@@ -112,6 +113,8 @@ knitr::include_graphics(img_d1)
 
 ```
 
+## 2003-2012
+
 ```{r}
 #| echo: false
 #| eval: !expr "!is.null(img_d2)"
@@ -125,6 +128,8 @@ knitr::include_graphics(img_d1)
 knitr::include_graphics(img_d2)
 
 ```
+
+## 2013-2023
 
 ```{r}
 #| echo: false
@@ -310,6 +315,50 @@ if (length(items) > 0) {
 
 A total of **62975** presences and **36904**
 absences were used to build the model.
+
+```{r}
+#| echo: false
+# Define the directory and the correct file extension pattern
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/Monkfish")
+
+# Search for any file containing the string AND the correct extension
+found_files <- list.files(
+  path = dir_path, 
+  pattern = paste0("effort_grid.*", ext), 
+  full.names = TRUE
+)
+
+has_figure <- length(found_files) > 0
+
+if (has_figure) {
+  # Get metadata for all matching files
+  file_details <- file.info(found_files)
+  
+  # Find the row with the maximum (newest) modification time
+  newest_index <- which.max(file_details$mtime)
+  
+  # Assign the newest file's path to img_path
+  img_path <- found_files[newest_index]
+} else {
+  img_path <- NULL
+}
+```
+
+```{r}
+#| echo: false
+#| eval: !expr has_figure
+#| lightbox: true
+#| fig-cap: "Number of grid cells containing observations of Monkfish across the study domain and timeperiod. Blank cells indicate no sampling effort."
+#| label: fig-effort-Monkfish
+#| out-width: "85%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_path)
+
+```
+
 
 ### MOM6 Data
 
