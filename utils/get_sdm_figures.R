@@ -55,7 +55,7 @@ for(x in species_names){
     # SDMs
     list(dir = here::here("SDMs", gsub(' ', '', x), "figures"),
          id = "r20250715", 
-         contains = c('hist_residuals', 'mean_residuals_ENSEMBLE', 'mean_SDM_annual', 'mean_SDM_monthly', 'variable_importance'))
+         contains = c('hist_residuals', 'mean_residuals_ENSEMBLE', 'mean_SDM_annual', 'mean_SDM_monthly', 'variable_importance', 'effort_grid'))
   )
   
   # Run the function
