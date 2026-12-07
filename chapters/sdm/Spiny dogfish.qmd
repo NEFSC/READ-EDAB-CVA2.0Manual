@@ -73,6 +73,74 @@ knitr::include_graphics(img_path)
 
 ```
 
+### Annual Distributions
+
+```{r}
+#| echo: false
+ext <- ifelse(knitr::is_latex_output(), "\\.pdf$", "\\.png$")
+dir_path <- here::here("figures/Spiny dogfish")
+
+get_newest_fig <- function(pattern) {
+  found <- list.files(
+    path = dir_path,
+    pattern = paste0(pattern, ".*", ext),
+    full.names = TRUE
+  )
+  if (length(found) == 0) return(NULL)
+  found[which.max(file.info(found)$mtime)]
+}
+
+# Look up the newest file for each decade
+img_d1 <- get_newest_fig("mean_SDM_annual_1993_2002")
+img_d2 <- get_newest_fig("mean_SDM_annual_2003_2012")
+img_d3 <- get_newest_fig("mean_SDM_annual_2013_2023")
+```
+
+:::{.panel-tabset}
+
+```{r}
+#| echo: false
+#| eval: !expr "!is.null(img_d1)"
+#| lightbox: true
+#| fig-cap: "Mean Annual Distributions of Spiny dogfish (1993–2002) along the Northeast Shelf"
+#| label: fig-annual-1993-2002-spinydog
+#| out-width: "100%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_d1)
+
+```
+
+```{r}
+#| echo: false
+#| eval: !expr "!is.null(img_d2)"
+#| lightbox: true
+#| fig-cap: "Mean Annual Distributions of Spiny dogfish (2003–2012) along the Northeast Shelf"
+#| label: fig-annual-2003-2012-spinydog
+#| out-width: "100%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_d2)
+
+```
+
+```{r}
+#| echo: false
+#| eval: !expr "!is.null(img_d3)"
+#| lightbox: true
+#| fig-cap: "Mean Annual Distributions of Spiny dogfish (2013–2023) along the Northeast Shelf"
+#| label: fig-annual-2013-2023-spinydog
+#| out-width: "100%"
+#| fig-align: "center"
+#| fig-pos: "H"
+
+knitr::include_graphics(img_d3)
+
+```
+:::
+
 ## Model Residuals from 1993-2023
 
 All residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability. 
@@ -187,7 +255,7 @@ dir_path <- here::here("figures/Spiny dogfish")
 # Search for any file containing the string AND the correct extension
 found_files <- list.files(
   path = dir_path, 
-  pattern = paste0("variable_importance_radars.*", ext), 
+  pattern = paste0("variable_importance.*", ext), 
   full.names = TRUE
 )
 

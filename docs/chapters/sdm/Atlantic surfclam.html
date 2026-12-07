@@ -41,6 +41,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -389,6 +392,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#mean-model-predictions" id="toc-mean-model-predictions" class="nav-link active" data-scroll-target="#mean-model-predictions">Mean Model Predictions</a>
   <ul class="collapse">
   <li><a href="#monthly-distributions" id="toc-monthly-distributions" class="nav-link" data-scroll-target="#monthly-distributions">Monthly Distributions</a></li>
+  <li><a href="#annual-distributions" id="toc-annual-distributions" class="nav-link" data-scroll-target="#annual-distributions">Annual Distributions</a></li>
   </ul></li>
   <li><a href="#model-residuals-from-1993-2023" id="toc-model-residuals-from-1993-2023" class="nav-link" data-scroll-target="#model-residuals-from-1993-2023">Model Residuals from 1993-2023</a>
   <ul class="collapse">
@@ -432,6 +436,29 @@ ul.task-list li input[type="checkbox"] {
 <p>The maps illustrate the average probability of occurrence from 1993 - 2023. Darker colors indicate where the model predicted the species are most likely to occur on average throughout the timeseries.</p>
 <section id="monthly-distributions" class="level3">
 <h3 class="anchored" data-anchor-id="monthly-distributions">Monthly Distributions</h3>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-monthly-surfclam" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-monthly-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../figures/Atlantic surfclam/mean_SDM_monthly_ENSEMBLE_hindcast_r20250715.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;15.1: Mean Monthly Distributions of Atlantic surfclam along the Northeast Shelf"><img src="../../figures/Atlantic surfclam/mean_SDM_monthly_ENSEMBLE_hindcast_r20250715.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" data-fig-pos="H"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-monthly-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: Mean Monthly Distributions of Atlantic surfclam along the Northeast Shelf
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="annual-distributions" class="level3">
+<h3 class="anchored" data-anchor-id="annual-distributions">Annual Distributions</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"></ul>
+<div class="tab-content">
+
+</div>
+</div>
 </section>
 </section>
 <section id="model-residuals-from-1993-2023" class="level2">
@@ -440,10 +467,38 @@ ul.task-list li input[type="checkbox"] {
 <section id="residual-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="residual-distribution">Residual Distribution</h3>
 <p>The following histogram illustrates the distribution of all residuals across the timeseries. The vertical dashed line represents the mean of all residuals.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-resid-dist-surfclam" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resid-dist-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../figures/Atlantic surfclam/hist_residuals_ENSEMBLE_hindcast_r20250715.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;15.2: Distribution of model residuals for the Atlantic surfclam model"><img src="../../figures/Atlantic surfclam/hist_residuals_ENSEMBLE_hindcast_r20250715.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" data-fig-pos="H"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resid-dist-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: Distribution of model residuals for the Atlantic surfclam model
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="monthly-mean-residuals-from-1993-2023" class="level3">
 <h3 class="anchored" data-anchor-id="monthly-mean-residuals-from-1993-2023">Monthly Mean Residuals from 1993-2023</h3>
 <p>The maps below illustrate the monthly mean residuals from 1993-2023, indicating when and where the model over or underpredicted on average.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-resid-map-surfclam" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resid-map-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../figures/Atlantic surfclam/mean_residuals_ENSEMBLE_hindcast_r20250715.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;15.3: Monthly mean residuals for the Atlantic surfclam model"><img src="../../figures/Atlantic surfclam/mean_residuals_ENSEMBLE_hindcast_r20250715.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" data-fig-pos="H"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resid-map-surfclam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: Monthly mean residuals for the Atlantic surfclam model
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="variable-importance" class="level2">
@@ -1000,6 +1055,38 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"loop":false,"closeEffect":"zoom","descPosition":"bottom","selector":".lightbox","openEffect":"zoom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
