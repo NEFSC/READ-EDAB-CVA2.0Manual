@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Species Distribution Model Overview – Climate Vulnerability Assessment 2.0</title>
+<title>Species Distribution Model Reports – Climate Vulnerability Assessment 2.0</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/sdm-overview.html">Species Distribution Model Overview</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../content/sdm-overview.html">Species Distribution Model Reports</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../content/sdm-overview.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Species Distribution Model Overview</span></a>
+ <span class="menu-text">Species Distribution Model Reports</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -377,15 +377,24 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#mean-model-predictions" id="toc-mean-model-predictions" class="nav-link active" data-scroll-target="#mean-model-predictions">Mean Model Predictions</a></li>
+  <li><a href="#model-residuals" id="toc-model-residuals" class="nav-link" data-scroll-target="#model-residuals">Model Residuals</a></li>
+  <li><a href="#variable-importance" id="toc-variable-importance" class="nav-link" data-scroll-target="#variable-importance">Variable Importance</a></li>
+  <li><a href="#model-inputs" id="toc-model-inputs" class="nav-link" data-scroll-target="#model-inputs">Model Inputs</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Species Distribution Model Overview</h1>
+<h1 class="title">Species Distribution Model Reports</h1>
 </div>
 
 
@@ -402,9 +411,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Species exposure was quantified within species ranges, defined by ensemble species distribution models (SDMs).</p>
+<p>#Report Overview</p>
+<p>Species exposure was quantified within species ranges, defined by ensemble species distribution models (SDMs). See <a href="../content/sdm-methods.html">Species Distribution Modeling</a> for an overview of the methods. More detailed methods will be available in the upcoming publication (link will be provided once published).</p>
+<p>As part of the scoring process, experts were asked to review the SDM results and provide a model confidence score. This score, ranging from 0 -3, represents how well the final SDM met expert expectations. The model confidence scores are provided in the species narratives.</p>
+<p>The included SDM reports include all of the information provided to the experts during this scoring process. The provided information is described below.</p>
+<section id="mean-model-predictions" class="level2">
+<h2 class="anchored" data-anchor-id="mean-model-predictions">Mean Model Predictions</h2>
+<p>Maps of results averaged across months and years are provided to illustrate how the model predicts seasonal and inter-annual shifts in species occurrence. Experts were asked to determine if these maps matched their understanding of known species distributions.</p>
+</section>
+<section id="model-residuals" class="level2">
+<h2 class="anchored" data-anchor-id="model-residuals">Model Residuals</h2>
+<p>Model residuals are the difference between the observed and predicted values. All residuals are calculated as the difference between the observed values (0 for absence and 1 for presence) and model predictions (ranging between 0 and 1). Positive values indicate that the model underpredicted (species was present, but model predicted low likelihood) and negative values mean that the model overpredicted (species was absent, but model predicted high likelihood). The models rarely predict values of exactly 0 or 1, so some residuals are almost always present; slightly positive residuals may be common where both the species is observed and model predictions are high and, conversely, slightly negative residuals may be common where both the species is absent and the model predicts low probability.</p>
+<p>The distribution of all residuals is provided, as well as a map of average monthly residuals to illustrate potential seasonal and spatial biases in predictions. Experts were asked to look for high residuals across months and look for potential spatial patterns.</p>
+</section>
+<section id="variable-importance" class="level2">
+<h2 class="anchored" data-anchor-id="variable-importance">Variable Importance</h2>
+<p>Relative variable importance across the component and final ensemble models are provided in a radar plot. The closer the polygons are to the edge of the plot, the greater the importance of the variable. These were provided to illustrate the drivers of the model. Experts were asked to determine if the driving environmental variables made ecological sense for the species.</p>
+</section>
+<section id="model-inputs" class="level2">
+<h2 class="anchored" data-anchor-id="model-inputs">Model Inputs</h2>
+<p>This section outlines the fisheries independent and dependent datasets used in the model, the environmental covariates used, and sample sizes. Experts were asked to flag any issues such as poor sample sizes or missing fisheries or environmental datasets.</p>
+<p>This section also includes the component model weights used in the final ensemble model. These were provided for reference. Experts were asked to not include these results in their model confidence scores.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
