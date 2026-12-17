@@ -142,7 +142,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../content/vulnerability_directionality.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vulnerability &amp; Directionality</span></a>
+  <a href="../content/vulnerability_directionality.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vulnerability</span></a>
   </div>
 </li>
       </ul>
@@ -388,6 +388,7 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#sensitivity-attributes" id="toc-sensitivity-attributes" class="nav-link" data-scroll-target="#sensitivity-attributes">Sensitivity Attributes</a></li>
   <li><a href="#expert-scoring" id="toc-expert-scoring" class="nav-link" data-scroll-target="#expert-scoring">Expert Scoring</a></li>
+  <li><a href="#life-history-data-quality-scores" id="toc-life-history-data-quality-scores" class="nav-link" data-scroll-target="#life-history-data-quality-scores">Life History Data Quality Scores</a></li>
   </ul>
 </nav>
     </div>
@@ -413,16 +414,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<section id="overview" class="level1">
+<h1>Overview</h1>
 <p>Species sensitivity to change will be measured qualitatively as in the original CVA. Species experts will rank the impacts of different life history attributes on species sensitivity.</p>
-<section id="a-note-on-sensitivity-vs-adaptability" class="level3">
-<h3 class="anchored" data-anchor-id="a-note-on-sensitivity-vs-adaptability">A Note on Sensitivity vs Adaptability</h3>
-<p>The Boyce et al 2022 and 2024 papers seperated species sensitivity and adaptability attributes. In the original CVA, sensitivity and adaptive attributes were grouped together, as removing one or the other significantly changed the results. Furthermore, <a href="http://www.st.nmfs.noaa.gov/Assets/ecosystems/climate/documents/TM%20OSF3.pdf">Morrison et al 2015</a> considered sensitivity and adaptivity inverses of each other (ie higher sensitivity would mean that a species is less adaptive) and decided to group them.</p>
+<section id="a-note-on-sensitivity-vs-adaptability" class="level2">
+<h2 class="anchored" data-anchor-id="a-note-on-sensitivity-vs-adaptability">A Note on Sensitivity vs Adaptability</h2>
+<p>The Boyce et al 2022 and 2024 papers separated species sensitivity and adaptability attributes. In the original CVA, sensitivity and adaptive attributes were grouped together, as removing one or the other significantly changed the results. Furthermore, <a href="http://www.st.nmfs.noaa.gov/Assets/ecosystems/climate/documents/TM%20OSF3.pdf">Morrison et al 2015</a> considered sensitivity and adaptivity inverses of each other (i.e.&nbsp;higher sensitivity would mean that a species is less adaptive) and decided to group them.</p>
 </section>
 </section>
-<section id="sensitivity-attributes" class="level2">
-<h2 class="anchored" data-anchor-id="sensitivity-attributes">Sensitivity Attributes</h2>
+<section id="sensitivity-attributes" class="level1">
+<h1>Sensitivity Attributes</h1>
 <p>The sensitivity attributes used in the CVA2.0 were similar to those used in the Northeast US for the original. A handful were updated to reflect new insights into the impacts of climate change on species life histories since the original analysis.</p>
 <p>The following sensitivity attributes were used in the CVA2.0 analysis for the Northeast US. Updated attributes are <strong>bolded</strong>.</p>
 <ul>
@@ -439,13 +440,18 @@ ul.task-list li input[type="checkbox"] {
 <li>Adult Mobility</li>
 <li>Spawning Cycle</li>
 </ul>
-<p>Full text of the attributes will be made available once finalized.</p>
+<p>Download the full attribute descriptions <a href="Sensitivity Attribute Definitions.pdf">here</a></p>
 </section>
-<section id="expert-scoring" class="level2">
-<h2 class="anchored" data-anchor-id="expert-scoring">Expert Scoring</h2>
+<section id="expert-scoring" class="level1">
+<h1>Expert Scoring</h1>
 <p>Experts across NOAA, research, and industry were asked to score how species life history traits may make them sensitive to climate change, following the original methods in <a href="http://www.st.nmfs.noaa.gov/Assets/ecosystems/climate/documents/TM%20OSF3.pdf">Morrison et al 2015</a>. Experts were provided basic life history information relevant to the sensitivity attributes. The species profiles from the original analysis were updated and reviewed for consistency by 2 NOAA scientists. Experts were asked to score species both within and outside their field of expertise. Each species was scored by five experts, with at least two scorers per species considered experts on that species guild.</p>
 <p>Briefly, experts assign a score based on four scoring bins (low, moderate, high, and very high) for each attribute using their expert judgement and life history information. Each expert had five tallies to distribute across the four bins to help quantify certainty. If an expert was certain about a score, they could put all five tallies in a single bin. Conversely, if they were uncertain, the tallies could be distributed across multiple bins. Certainty was quantified using a bootstrap analysis by resampling tallies with replacement and recalculating the attribute and sensitivity scores.</p>
 <p>Experts were asked to score species independently, and then met for three virtual discussion workshops to discuss scores with other experts. They were then given the chance to finalize their scores based on these discussions. We asked experts to <strong>not</strong> consider the scores from the original analysis to reduce bias in the results.</p>
+</section>
+<section id="life-history-data-quality-scores" class="level1">
+<h1>Life History Data Quality Scores</h1>
+<p>In the previous analysis, experts were asked to provide a data quality score to assess the quality of the life history data and model predictions used to help with the original ranks. For CVA2.0, we only asked experts to provide a data quality score for the life history data provided with the sensitivity attributes. We refer to this score as Life History Data Quality. As in the original analysis, the score ranged from 0 - 3.</p>
+<p>We quantify the percent of scores greater than 2 to help identify data gaps for each species.</p>
 
 
 </section>
@@ -878,8 +884,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../content/vulnerability_directionality.html" class="pagination-link" aria-label="Vulnerability &amp; Directionality">
-        <span class="nav-page-text"><span class="chapter-title">Vulnerability &amp; Directionality</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../content/vulnerability_directionality.html" class="pagination-link" aria-label="Vulnerability">
+        <span class="nav-page-text"><span class="chapter-title">Vulnerability</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

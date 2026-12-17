@@ -13,4 +13,6 @@ The original CVA produced single metrics for each species across their entire ra
 
 ## How to Use this Book
 
-The purpose of this book is to document the methods and capture the decisions made in the development of the CVA2.0 for the Northeast Shelf, so that these methods could be broadly applied to other NMFS regions or management bodies. This book will also outline the R package that is actively in development to assist in reproducability across regions. Automatic reporting methods and any future RShiny application development to assist in gathering expert opinons will also be outlined here.  
+The purpose of this book is to document the methods and capture the decisions made in the development of the CVA2.0 for the Northeast Shelf, so that these methods could be broadly applied to other NMFS regions or management bodies. This book will provide an overview of the methods, species distribution modeling results, and serve as an online repository for the species narratives. 
+
+The spatialcva R package will be available to assist in replicating the results. The package and associated workflows are available on GitHub and described in the spatialcva website. 

@@ -19,6 +19,7 @@ book:
         - content/exposure.qmd
         - content/sensitivity.qmd
         - content/vulnerability_directionality.qmd
+        - content/additional-metric.qmd
     - part: content/sdm-overview.qmd
       chapters:
         - chapters/sdm/American lobster.qmd

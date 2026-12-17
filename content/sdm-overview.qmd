@@ -2,7 +2,7 @@
 title: Species Distribution Model Reports 
 ---
 
-#Report Overview
+# Report Overview
 
 Species exposure was quantified within species ranges, defined by ensemble species distribution models (SDMs). See  [Species Distribution Modeling](/content/sdm-methods.qmd) for an overview of the methods. More detailed methods will be available in the upcoming publication (link will be provided once published).
 

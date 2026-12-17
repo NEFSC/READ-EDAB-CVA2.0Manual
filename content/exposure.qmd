@@ -1,11 +1,89 @@
 ---
-title: Species Exposure
+title: Exposure
 ---
 
-Species exposure is quantified using the forecasts from the MOM6 model. The CVA2.0 follows similar methods to the original analysis while also integrating the species distribution model results. 
+Species exposure is quantified for each environmental variable of interest (called climate factors) using the MOM6 model forecasts. The CVA2.0 follows similar methods to the original analysis while also integrating the species distribution model results. 
 
-Exposure of each variable is calculated as a z-score using monthly averages across future (2025-2034) and present time periods (2014-2023). Global (not spatially or temporally explicit) averages and standard deviations were calculated from the present time series and used to calculate the z-score on monthly averaged future data to produce a spatially and temporally explicit exposure. 
+# Climate Factor Exposure
 
-Exposure values are then averaged across time and space each month to produce an exposure map and monthly timeseries for each variable, using predicted species distributions to perform weighted averages so that only expsoure within the species ranges are considered and habitat use by the species is taken into account. 
+Global (not spatially or temporally explicit) averages and standard deviations were calculated from the last ten years of the MOM6 hindcast data (2014-2023) and used to calculate the z-score on monthly averaged future (2025-2034) predicted conditions to produce spatially and temporally explicit z-scores for each climate factor. 
 
-Total exposure is calculated using the same logic rule implimented in the CVA 1.0 in two different ways: 1) counting all ecologicaly relevant variables and 2) only counting variables that have relative weights over 10% in the species distribution models. This will be done across both time and space to produce both a total timeseries and map of exposure for each species. 
+Following the original analysis, raw z-scores were ranked from 1 - 4. These values correspond to low (1), moderate (2), high (3), and very high (4) exposure. 
+
+The figures below illustrate the computation for bottom temperature:
+```{r}
+#| echo: false
+library(htmltools)
+
+plots <- c(
+  "Hindcast Climatology"        = "bottomT_climatology_hindcast.png",
+  "Forecast Climatology"        = "bottomT_climatology_forecast.png",
+  "Difference in Climatologies" = "bottomT_differences.png",
+  "Raw Exposure"                = "bottomT_exposure.png",
+  "Ranked Exposure"             = "bottomT_ranked_exposure.png"
+)
+
+ids <- paste0("tab-", seq_along(plots))
+
+nav_items <- Map(function(title, id, is_first) {
+  tags$li(
+    class = "nav-item", role = "presentation",
+    tags$button(
+      class = paste("nav-link", if (is_first) "active"),
+      id = paste0(id, "-btn"),
+      `data-bs-toggle` = "tab",
+      `data-bs-target` = paste0("#", id),
+      type = "button", role = "tab",
+      title
+    )
+  )
+}, names(plots), ids, seq_along(plots) == 1)
+
+tab_panes <- Map(function(img, title, id, is_first) {
+  tags$div(
+    class = paste("tab-pane fade", if (is_first) "show active"),
+    id = id, role = "tabpanel",
+    tags$img(src = img, class = "img-fluid mt-3", alt = title)
+  )
+}, plots, names(plots), ids, seq_along(plots) == 1)
+
+tagList(
+  tags$ul(class = "nav nav-tabs", role = "tablist", nav_items),
+  tags$div(class = "tab-content", tab_panes)
+)
+```
+
+# Incorporating Species Distribution Models  
+Ranked exposure values for each climate factor are then averaged across time and space, using predicted species distributions to perform weighted averages so that the mean scores account for species' habitat use.
+
+Z-scores, and therefore exposure ranks, are calculated monthly. Therefore averages can occur across both time and space to produce both maps and timeseries. The analysis focuses on spatial maps, but timeseries are presented in supplemental materials. 
+
+![Example Exposure Factor Map](variable_exposure_maps_example.png)
+
+![Example Exposure Factor Timeseries](variable_exposure_timeseries_example.png)
+
+# Total Exposure 
+Total exposure is calculated using the same logic rule implemented in the CVA1.0. The logic rule is applied spatially within individual grid cells for maps, and across months for timeseries. 
+
+| Overall Exposure Score | Numeric Score | Logic Rule |
+|----|----|----|
+| Very High | 4 | 3 or more attributes or factors ≥ 3.5 |
+| High | 3 | 2 or more attributes or factors ≥ 3.0 |
+| Moderate | 2 | 2 or more attributes or factors ≥ 2.5 |
+| Low | 1 | All other scores |
+: Logic Rule 
+
+![Example Total Exposure Map](total_exposure_example.png)
+
+![Example Total Exposure Timeseries](total_exposure_timeseries_only_example.png)
+
+## Exposure from Important Variables
+The SDMs allow us to understand which environmental variables are important drivers of species distributions. Therefore, we can either calculate total exposure with all available factors, or with only the factors that are important to species distributions. The analysis focuses on the total exposure scores calculated from all available factors, but the scores from only important factors are also presented in the supplemental information. 
+
+# Model Confidences
+
+In the original analysis, experts were asked to provide a data quality score on the model predictions to estimate the certainty in these results. Most scores were high (3) for the predictions, indicating high confidence in the results. Previously published results illustrate that the MOM6 models have strong predictive skill. Therefore, we chose to quantify confidence in the exposure results by quantifying certainty and confidence in the species distribution models that play a role in the results. 
+
+Model confidence scores were collected similar to the original data quality scores - experts were asked to provide a score between 0 and 3 estimating how well the model results met their expectations. Experts were given summaries of the model results and given the opportunity to discuss and revise their scores, similar to the sensitivity analysis. See the [Species Distribution Model Reports](sdm-overview.qmd) section for these results. 
+
+Models were also analyzed analytically using a subset of data withheld from model training and an Area Under the Curve (AUC) score. This score ranges from 0 to 1, which higher values indicating stronger predictive skills. Both the model confidence scores and AUCs were presented in the final species narratives. 

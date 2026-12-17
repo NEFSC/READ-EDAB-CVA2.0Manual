@@ -1,0 +1,8 @@
+---
+title: Additional Metrics
+---
+
+### Directionality & Predicted Habitat Change
+In the original CVA, in addition to ranking how sensitive species may be to future climate change, experts also estimated if species would be positively or negatively impacted by climate change. We will follow the same protocols here to estimate directionality, specifically in terms of species abundance, in the CVA2.0. 
+
+The original CVA also used a subset of expert scores to estimate the likelihood that species distributions would shift. For the CVA2.0, we will use the species distribution models to quantify how species distributions will shift using the species distribution models. 
