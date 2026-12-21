@@ -16,7 +16,7 @@ format:
         \pagenumbering{gobble}
 ---
 
-# Species Narratives
+# Species Narrative Introduction
 
 Species Narratives summarize the sensitivity, exposure, and vulnerability results for each species, and provide additional context on known climate change impacts on the species and known life history characteristics.
 
@@ -32,9 +32,13 @@ A summary section providing the final average Sensitivity, Exposure, and Vulnera
 
 This section also contains a summary table containing the final average scores and the distribution of expert tallies (Sensitivity) or total scores across space (Exposure/Vulnerability).
 
-## Changes from Previous Assessments
+## Comparison to Previous Assessments
 
 This section contains a table highlighting the scores from this assessment, and compares them to the previous assessment(s). If a citation for the previous assessment is not provided, it comes from @hare2016vulnerability.
+
+Most previous assessments used predictions from **2006-2055** to calculate exposure. We refer to these assessments as the long-term assessments. Here, we used predictions from **2025-2035** to calculate exposure. We refer to our results as the decadal assessment. Due to these differences in timescale and methods, exposure and as a result vulnerability are not directly comparable. Both sets of results are presented for your reference but should be compared with ***extreme caution***. 
+
+Changes are highlighted for sensitivity and directional effect because these methods did not change between the assessments.
 
 ## Stocks
 
@@ -43,6 +47,19 @@ If a species was scored within different stock groups, a map of the different st
 ## Score Descriptions
 
 These sections go into the scores in-depth, describing average scores, spatial patterns, and drivers.
+
+Low, Moderate, High, and Very High Scores for individual attributes and climate factors, as well as total scores, were designated following the logic rule and cutoffs from @hare2016vulnerability: 
+
+Total sensitivity and exposure scores were calculated using the same logic rule as @hare2016vulnerability:
+
+| Overall Sensitivity or Exposure Score | Numeric Score | Logic Rule |
+|----|----|----|
+| Very High | 4 | 3 or more attributes or factors ≥ 3.5 |
+| High | 3 | 2 or more attributes or factors ≥ 3.0 |
+| Moderate | 2 | 2 or more attributes or factors ≥ 2.5 |
+| Low | 1 | All other scores |
+
+: Logic rule from  @hare2016vulnerability used to calculate total sensitivity and exposure scores {tbl-colwidths="[15, 20, 20, 20, 15, 10]"} {#tbl-logic}
 
 ### Sensitivity
 
@@ -72,16 +89,7 @@ In this version of the analysis, the present day time period was defined as **20
 
 ### Creating Total Scores and Vulnerability
 
-Total sensitivity and exposure scores were calculated using the same logic rule as @hare2016vulnerability:
-
-| Overall Sensitivity or Exposure Score | Numeric Score | Logic Rule |
-|----|----|----|
-| Very High | 4 | 3 or more attributes or factors ≥ 3.5 |
-| High | 3 | 2 or more attributes or factors ≥ 3.0 |
-| Moderate | 2 | 2 or more attributes or factors ≥ 2.5 |
-| Low | 1 | All other scores |
-
-: Logic rule from  @hare2016vulnerability used to calculate total sensitivity and exposure scores {tbl-colwidths="[15, 20, 20, 20, 15, 10]"} {#tbl-logic}
+Total sensitivity and exposure scores were calculated using the same logic rule as @hare2016vulnerability described above. 
 
 For exposure scores, total scores were calculated spatially, meaning that the logic rule was applied to each grid cell.
 
@@ -117,30 +125,61 @@ Life History Data Quality replaces the Data Quality score for the sensitivity at
 
 : Rubric used by experts to score Life History Data Quality  {tbl-colwidths="[15, 20, 20, 20, 15, 10]"} {#tbl-lhdq}
 
+Following the original analysis, we calculated the percentage of expert-provided life history data quality scores greater than 2 as a metric of overall life history data quality. Overall life history data quality was classified using the following scale: 
+
+| Percent of Scores > 2 | Score | 
+|-----|-----|
+| > 90 | Excellent | 
+| 80 - 89 | Good | 
+| 70 - 79 | Fair | 
+| < 70 | Poor | 
+
+Attributes with mean life history data quality scores less than 2 were considered data gaps. 
+
 ### Model Confidence Scores
 
-The confidence in the species distribution models used to quantify exposure was evaluated both analytically and with expert feedback.
+Confidence in the species distribution models used to quantify exposure was evaluated using two complementary metrics: an analytical score (**Area Under the Curve**) and a qualitative **Expert Model Confidence Score**. Together, these metrics assess both how well a model fits the available survey data and how realistically it reflects known distributions.
 
-#### Area under the Curve
+#### Area Under the Curve (AUC)
 
-Model confidence was calculated analytically using the Area under the Receiver-Operator Curve (AUC). This statistic quantifies how well models classify binary data. The models were built on MOM6 hindcast data from 1993-2019 and AUC scores were calculated on presence/absence data and model predictions from 2020-2023 to explicitly test how well the models predict future conditions, especially in data-poor years such as 2020. The closer the AUC is to one, the better the model did at predicting observed presences and absences.
+Analytical confidence was calculated using the Area Under the Receiver Operating Characteristic Curve (AUC), which quantifies how accurately a model distinguishes between observed species presences and absences. Models were trained on MOM6 hindcast data from 1993–2019, and AUC scores were calculated against independent presence/absence data from 2020–2023. This temporal split explicitly tests how well the models predict future conditions, including in data-poor years such as 2020. 
 
-It is important to note that the AUC is limited by the scope of the data used to calculate it (in this case, the spatial/temporal distribution of samples from 2020-2023). For example, the AUC may not reflect poor predictions of a species presence outside of its known range if the region is undersampled (Type I error). Therefore, we enlisted the experts to provide the additional Model Confidence Score.
+AUC scores range from 0 to 1, where 0.5 indicates predictions no better than random chance and 1.0 indicates perfect prediction. Generally, scores closer to 1.0 indicate stronger statistical performance. Here, we classify AUC performance on the following scale: 
 
-#### Model Confidence Score
+| AUC | Score | 
+|-----|-----|
+| > 0.9 | Excellent | 
+| 0.8 - 0.9 | Good | 
+| 0.7 - 0.8 | Fair | 
+| < 0.7 | Poor |  
 
-The model confidence score was modeled off of the original Data Quality metric (now called Life History Data Quality) [@hare2016vulnerability]. This score asked the experts to evaluate whether the final species distribution ensemble model results met their expectations based on their knowledge of the species and the life history data provided using the rubric below:
+Importantly, AUC is limited by the scope of the validation data (here, the spatial and temporal distribution of 2020–2023 surveys). Because AUC only grades the model against sampled locations, it may not catch overprediction (Type I error) or poor performance in undersampled regions outside a species' known range. To capture these real-world blind spots, we paired AUC with an expert review.
 
-| Model Confidence Score | Description |
-|-----------------|-------------------------------------------------------|
-| *3* | **High Confidence.** The model highly accurately reflects the species' realized niche. It captures fine-scale nuances, matches expert field observations, and handles environmental transitions realistically. |
-| *2* | **Moderate Confidence.** The model aligns well with known distributions and environmental drivers. Most key habitats are represented, though there may be minor inaccuracies at the range edges or in data-poor regions. |
-| *1* | **Low Confidence.** The model captures broad trends but has significant "noise." Environmental drivers likely don't reflect actual species needs. |
-| *0* | **No Confidence.** The model fails to represent known species range. It predicts species in unsuitable areas or misses well-known core areas entirely. |
+#### Expert Model Confidence Score
 
-: Rubric used by experts to score Model Confidence  {tbl-colwidths="[15, 20, 20, 20, 15, 10]"} {#tbl-mcs}
+Adapted from the Data Quality metric (now called Life History Data Quality) in @hare2016vulnerability, the Expert Model Confidence Score asked species experts to evaluate whether the final ensemble model outputs aligned with their field experience and the provided life history data (@tbl-mcs).
 
-This rubric was developed to mimic the Life History Data Quality rubric.
+| Expert Model Confidence Score | Description |
+| :--- | :--- |
+| *3* | **High Confidence.** The model accurately reflects the species' realized niche, captures fine-scale nuances, matches expert field observations, and handles environmental transitions realistically. |
+| *2* | **Moderate Confidence.** The model aligns well with known distributions and environmental drivers. Most key habitats are represented, though minor inaccuracies may exist at range edges or in data-poor regions. |
+| *1* | **Low Confidence.** The model captures broad trends but contains significant noise. Modeled environmental drivers likely do not reflect actual species needs. |
+| *0* | **No Confidence.** The model fails to represent the known species range, predicting presence in unsuitable areas or missing well-known core habitats entirely. |
+
+: Rubric used by experts to score Model Confidence, adapted from the Life History Data Quality rubric. {tbl-colwidths="[20, 80]"} {#tbl-mcs}
+
+#### Interpreting Both Scores Together
+
+Reviewing both metrics together provides a more complete picture of model reliability. A **high AUC paired with a high Expert Score (2–3)** indicates strong agreement between survey data and ecological reality. Conversely, a **high AUC paired with a low Expert Score (0–1)** signals that while the model fits the 2020–2023 survey data well, it may suffer from sampling bias, missing habitat variables, or overprediction—and its outputs should be used with caution.
+
+| Score Combination | Overall Reliability | What It Means | 
+| :--- | :--- | :--- | 
+| **High AUC (> 0.8)** + **High Expert Score (2–3)** | **High** | Both the statistical validation data and ecological expertise agree. The model reflects known survey data and makes real-world sense. | 
+| **High AUC (> 0.8)** + **Low Expert Score (0–1)** | **Use with Caution** | The model fits the 2020–2023 survey data well, but experts identified real-world blind spots—such as overprediction (Type I error), sampling bias, or missing local habitat drivers. | 
+| **Low AUC (< 0.8)** + **High Expert Score (2–3)** | **Moderate (Broad)** | The map aligns with expert knowledge despite a lower statistical score—common for widespread generalist species occupying diverse habitats. |
+| **Low AUC (< 0.8)** + **Low Expert Score (0–1)** | **Low** | The model struggles to match both the validation data and ecological reality. | 
+
+: Guide for interpreting Area Under the Curve (AUC) and Expert Model Confidence Scores together. {#tbl-score-interpretation tbl-colwidths="[22, 16, 32, 30]"}
 
 ## Additional Metrics
 
