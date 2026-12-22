@@ -185,7 +185,7 @@ Reviewing both metrics together provides a more complete picture of model reliab
 
 ### Distribution Shifts
 
-Distribution Shifts were previously assessed using a subset of Sensitivity Attributes [@hare2016vulnerability]. In this analysis, they are quantified with the ensemble species distribution models.
+Distribution Shifts were previously ranked using a subset of Sensitivity Attributes [@hare2016vulnerability]. In this analysis, they are quantified with the ensemble species distribution models.
 
 Three metrics are calculated to help describe how species distributions shift:
 
@@ -197,7 +197,7 @@ Three metrics are calculated to help describe how species distributions shift:
 1.  **Weighted centroid**: the mean location of the species distribution. Species distribution model results are used as weights in the averaging to help account for habitat use. This is similar to the Center of Gravity metric used by DisMAP.
 :::
 
-2.  **Core Habitat & Range Area**: the area defined as core habitat and species range. Core habitat and range are quantified 50 and 95% Kernel Density Estimator (KDE), respectively.
+2.  **Core Habitat & Range Area**: the area defined as core habitat and species range. Core habitat and range are quantified 50 and 95% probability contours, respectively.
 
 3.  **Leading and Trailing Edges**: the 95th and 5th percentiles of latitude (north-south) and longitude (east-west) edges of the species distribution. The difference between the leading and trailing edges, representing the span of the species distribution in degrees, is presented as the latitude/longitude range.
 
@@ -209,9 +209,11 @@ The provided map illustrates average species ranges using 5 year averages from t
 The provided map illustrates average species ranges using 5 year averages from the first and last 5 years of the hindcast data and the last 5 years of the most recent decadal forecast. The provided timeseries illustrate how a species' core habitat and range areas change throughout the MOM6 hindcast and decadal forecasts.
 :::
 
-In the online version of the narratives, an animated gif is also provided to illustrate how species distributions and the leading and trailing edges of these distributions shift through time in both the hindcast and forecasts.
+In the online version of the narratives, an animated gif is also provided to illustrate how species distributions shift through time in both the hindcast and forecasts.
 
-### Directionality
+Environmental drivers of changed are briefly discussed. Changes are described relative to 1993-2023 means and standard deviations. 
+
+### Directional Effect
 
 Directional Effect is consistent with the previous analysis: experts were asked to score how they left the species would be impacted (positive/negative/neutral) by climate change [@hare2016vulnerability]. Scores were provided using a tally system, and certainty was calculated using the bootstrapping methods described in @hare2016vulnerability, similar to the sensitivity analysis.
 
